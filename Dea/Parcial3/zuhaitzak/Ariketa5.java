@@ -5,18 +5,15 @@ public class Ariketa5<T> {
     public static class LinkedList<T> {
         LinkedNode<T> first;
         LinkedNode<T> last;
-        public void addlast(T berria){
-            if (first==null) {
-                first.data = berria;
-            }else if (first.next==null) {
-                last.data = berria;
-                first.next = last;
-            }else{
-                LinkedNode current= first;
-                while(current.next != last){
-                    current = current.next;
-                }
-                LinkedNode<T> berria = new LinkedNode<T>(last.data, last);
+
+        public void addlast(T berria) {
+            LinkedNode<T> nodoBerria = new LinkedNode<>(berria);
+            if (first == null) {
+                first = nodoBerria;
+                last = nodoBerria;
+            } else {
+                last.next = nodoBerria;
+                last = nodoBerria;
             }
         }
     }
@@ -39,16 +36,17 @@ public class Ariketa5<T> {
     protected BinaryTreeNode root;
 
     public LinkedList<T> listaOrdenatua() {
-        LinkedList<T> a= new LinkedList<T>();
-        return listaOrdenatua(a,root);
+        LinkedList<T> a = new LinkedList<T>();
+        return listaOrdenatua(a, root);
     }
-    private LinkedList<T> listaOrdenatua(LinkedList<T> a, BinaryTreeNode r){
-        if (a==null) {
-            return null;
+
+    private LinkedList<T> listaOrdenatua(LinkedList<T> a, BinaryTreeNode r) {
+        if (r == null) {
+            return a;
         }
-        listaOrdenatua(a,r.left);
+        listaOrdenatua(a, r.left);
         a.addlast(r.content);
-        listaOrdenatua(a,r.right);
+        listaOrdenatua(a, r.right);
         return a;
     }
 }
