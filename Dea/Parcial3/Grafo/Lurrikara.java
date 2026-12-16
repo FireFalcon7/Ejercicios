@@ -15,26 +15,30 @@ public class Lurrikara {
     }
 
     public ArrayList<String> kaltetutakoak(int intentsitatea, String l) {
-        ArrayList<String> emaitza = new ArrayList<>();
-        if(intentsitatea<1){
+        ArrayList<String> emaitza = new ArrayList<String>();
+        if (intentsitatea < 1) {
             return emaitza;
         }
+        int hasiera = index(l);
+        if (hasiera == -1) {
+            return emaitza;
+        }
+
         boolean[] bisitatua = new boolean[numVertices];
         double[] indarra = new double[numVertices];
         Queue<Integer> ilara = new ArrayDeque<>();
 
-        int hasiera = index(l);
         bisitatua[hasiera] = true;
         indarra[hasiera] = intentsitatea;
         ilara.add(hasiera);
         emaitza.add(vertices[hasiera]);
 
-        while(!ilara.isEmpty()){
-            int uneko = ilara.remove();
-            double hurrengoIndarra = indarra[uneko] / 2.0;
+        while (!ilara.isEmpty()) {
+            int current = ilara.remove();
+            double hurrengoIndarra = indarra[current] / 2.0;
             if (hurrengoIndarra >= 1.0) {
-                for(int i = 0; i< numVertices;i++){
-                    if (adjMatrix[uneko][i] && !bisitatua[i]) {
+                for (int i = 0; i < numVertices; i++) {
+                    if (adjMatrix[current][i] && !bisitatua[i]) {
                         bisitatua[i] = true;
                         indarra[i] = hurrengoIndarra;
                         ilara.add(i);

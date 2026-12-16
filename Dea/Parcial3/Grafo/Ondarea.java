@@ -23,21 +23,41 @@ public class Ondarea {
 
     public static class PertsonenGrafoa extends GraphAL<Pertsona> {
         public int banatu(int kantitatea, int n, Pertsona p) {
-            if (n<1){
+            if (n < 1 || kantitatea == 0) {
                 return 0;
             }
-            boolean[] bisitatua = new boolean[numVertices];
-            Queue<Integer> konprobatu = new ArrayDeque<>();
-
             int hasiera = index(p);
-            bisitatua[hasiera]= true;
-            konprobatu.add(hasiera);
-            int banatu= 0;
-            while (!konprobatu.isEmpty()) {
-                int current = konprobatu.remove();
-                
+            if (hasiera == -1) {
+                return 0;
             }
-            return n/banatu;
+
+            boolean[] bisitatua = new boolean[numVertices];
+            int[] nivel = new int[numVertices];
+            Queue<Integer> ilara = new ArrayDeque<>();
+
+            int banaketa = 0;
+            bisitatua[hasiera] = true;
+            ilara.add(hasiera);
+            nivel[hasiera] = 0;
+
+            while (!ilara.isEmpty()) {
+                int current = ilara.remove();
+                if (nivel[current] < n) {
+                    for (int auzokidea : adjList[current]) {
+                        if (!bisitatua[auzokidea]) {
+                            bisitatua[auzokidea] = true;
+                            nivel[auzokidea] = nivel[current] + 1;
+                            ilara.add(auzokidea);
+                            banaketa++;
+                        }
+                    }
+                }
+            }
+
+            if (banaketa == 0) {
+                return 0;
+            }
+            return kantitatea / banaketa;
         }
     }
 }
