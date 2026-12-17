@@ -1,47 +1,62 @@
 package Dea.Parcial3.Grafo;
 
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.Map;
+import java.util.Queue;
 
 public class GrafoJuego {
+    private HashMap<Integer, ArrayList<Casilla>> adyacentes;
+    public static class Casilla {
+        int valor;
+        String color;
 
-    public static class Adyacente {
-        Nodo destino;
-        int coste;
+        public Casilla(int valor, String color) {
+            this.valor = valor;
+            this.color = color;
+        }
+    }
+    public static class SimpleLinkedList<T> extends LinkedList<T> {
+        public void addToFront(T elem) {
+            this.addFirst(elem);
+        }
     }
 
-    public static class Nodo {
-        String clave;
-        LinkedList<Adyacente> adyacentes;
-    }
-
-    LinkedList<Nodo> nodos;
-
-    public boolean hayCamino(Nodo origen, Nodo destino, int presupuesto) {
-        if (origen == null || destino == null || presupuesto < 0) {
-            return false;
+    public SimpleLinkedList<Casilla> camino(Casilla comienzo, Casilla destino) {
+        SimpleLinkedList<Casilla> resultado = new SimpleLinkedList<>();
+        if (comienzo == null || destino == null) {
+            return resultado;
         }
-        LinkedList<Nodo> visitados = new LinkedList<Nodo>();
-        return hayCamino(origen, destino, presupuesto, visitados);
-    }
+        Map<Integer, Casilla> anterior = new HashMap<>();
+        Queue<Casilla> cola = new ArrayDeque<>();
+        anterior.put(comienzo.valor, null);
+        cola.add(comienzo);
 
-    private boolean hayCamino(Nodo actual, Nodo destino, int presupuesto, LinkedList<Nodo> visitados) {
-        if (presupuesto < 0) {
-            return false;
-        }
-        if (actual.equals(destino)) {
-            return true;
-        }
-        visitados.add(actual);
-        if (actual.adyacentes != null) {
-            for (Adyacente ady : actual.adyacentes) {
-                if (!visitados.contains(ady.destino)) {
-                    if (hayCamino(ady.destino, destino, presupuesto - ady.coste, visitados)) {
-                        return true;
-                    }
+        while (!cola.isEmpty() && !anterior.containsKey(destino.valor)) {
+            Casilla actual = cola.remove();
+            ArrayList<Casilla> vecinas = adyacentes.get(actual.valor);
+            if (vecinas == null) {
+                continue;
+            }
+            for (Casilla vecina : vecinas) {
+                if (!actual.color.equals(vecina.color) && !anterior.containsKey(vecina.valor)) {
+                    anterior.put(vecina.valor, actual);
+                    cola.add(vecina);
                 }
             }
         }
-        visitados.remove(actual);
-        return false;
+
+        if (!anterior.containsKey(destino.valor)) {
+            return resultado;
+        }
+
+        Casilla actual = destino;
+        while (actual != null) {
+            resultado.addToFront(actual);
+            actual = anterior.get(actual.valor);
+        }
+        return resultado;
     }
 }
