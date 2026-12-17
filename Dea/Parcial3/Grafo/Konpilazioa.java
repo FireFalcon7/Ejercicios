@@ -23,10 +23,9 @@ public class Konpilazioa {
         while (!ilara.isEmpty()) {
             String current = ilara.remove();
             ArrayList<String> currentArrayList = mendekotasunak.get(current);
-            if (currentArrayList == null) {
-                continue;
+            if (currentArrayList != null) {
+                return false;
             }
-
             for (String pProg : currentArrayList) {
                 if (pProg == null || !mendekotasunak.containsKey(pProg)) {
                     return false;
