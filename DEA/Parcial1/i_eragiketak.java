@@ -2,7 +2,8 @@ import java.io.FileNotFoundException;
 import java.util.Stack;
 
 public class i_eragiketak {
-    public static void main(String[] args) throws FileNotFoundException {
+    public static void main(String[] args){
+        int a = 2^3;
        System.out.println(ebaluatu("(1+((2+3)*(4*5)))"));
     }
     public static double ebaluatu(String esp){
@@ -11,8 +12,8 @@ public class i_eragiketak {
         for(int i = 0; i < esp.length();i++) {
             char c = esp.charAt(i);
             if (c<='9' && c >='0'){
-                zenbakiak.push((double)c - '0');
-            } else if (c == '(') {}
+                zenbakiak.push((double)(c - '0'));
+            } else if (c == '('||c==' ') {}
             else if (c==')') {
                 Double emaitza =0.0;
                     char era = eragile.pop();
@@ -28,6 +29,8 @@ public class i_eragiketak {
                         emaitza = znbk2 - znbk1;
                     } else if (era == '/') {
                         emaitza = znbk2 /znbk1;
+                    } else if (era == '^') {
+                        emaitza = Math.pow(znbk2,znbk1);
                     }
                 zenbakiak.push(emaitza);
             }
