@@ -1,33 +1,49 @@
-public class DoubleLinkedListe {
+public class DoubleLinkedListe<T> {
     public class PertsonenZerrenda {
-     String[] pertsonak;
-     String[][] erosketak;
+        String[] pertsonak;
+        String[][] erosketak;
     }
+
     public class Node {
-    String data;
-    Node next;
+        String data;
+        Node next;
     }
+
     public class DoubleNode {
-    String data;
-    DoubleNode prev;
-    DoubleNode next;
-    Node erosketak; // Zerrenda zirkularra
+        String data;
+        DoubleNode prev;
+        DoubleNode next;
+        Node erosketak;
     }
-    // Bi norabideko esteka, zerrenda ez zirkularra
+
     DoubleNode first;
-    public void zerrendaLortu(PertsonenZerrenda l){
-    // Aurre:
-    int i =0;
-    int j =0;
-    DoubleNode currentPertsona = first;
-    Node currentErosketa = currentPertsona.erosketak;
-    boolean amaitu = false;
-    while (!amaitu) {
-        currentPertsona.data= l.pertsonak[i];
-        if ()
+
+    public void zerrendaLortu(PertsonenZerrenda l) {
+        DoubleNode berria = new DoubleNode();
+        berria.data = l.pertsonak[0];
+        this.first = berria;
+        sortuSublista(l, 0, berria);
+        DoubleNode current = berria;
+        for (int i = 1; i < l.pertsonak.length; i++) {
+            DoubleNode berriak = new DoubleNode();
+            berriak.data = l.pertsonak[i];
+            berriak.prev = current;
+            current.next = berriak;
+            sortuSublista(l, i, berriak);
+            current = current.next;
+        }
     }
-    // Post: l-ko balioekin zerrenda sortu da.
-    // Zerrenda estekadura bikoitzekoa da, ez zirkularra
-    // Pertsona bakoitzak bere erosketen zerrenda zirkularra izango du
+    public void sortuSublista(PertsonenZerrenda l, int sin, DoubleNode conexioa){
+        Node berria = new Node();
+        berria.data = l.erosketak[sin][0];
+        conexioa.erosketak = berria;
+        Node current = berria;
+        for (int i = 1; i < l.erosketak[sin].length; i++) {
+            Node berriak = new Node();
+            berriak.data = l.erosketak[sin][i];
+            current.next = berriak;
+            current = current.next;
+        }
+        current.next = berria;
     }
 }
